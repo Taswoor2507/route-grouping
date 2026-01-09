@@ -1,0 +1,26 @@
+<?php
+
+use App\Http\Controllers\RouteGrouping;
+use Illuminate\Support\Facades\Route;
+Route::get('/', function () {
+    return view('welcome');
+});
+
+// route grouping 
+// Route::prefix("/user")->group(function(){
+//     Route::get("/get-user" , [RouteGrouping::class , 'getUser']);
+//     Route::get("/update-user" , [RouteGrouping::class , "updateUser"]);
+//     ROute::get("/delete-user" ,  [RouteGrouping::class ,  "deleteUser"]);
+// });
+
+
+//controller route grouping 
+
+Route::controller(RouteGrouping::class)->group(function(){
+    Route::get("/get-user" , 'getUser');
+});
+
+
+
+
+
