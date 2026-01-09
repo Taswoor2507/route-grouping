@@ -20,6 +20,12 @@ Route::controller(RouteGrouping::class)->group(function(){
     Route::get("/get-user" , 'getUser');
 });
 
+// Middlewares in laravel
+// types of middlewares
+// global middleware 
+// route middleware
+// group middleware
+
 
 
 
