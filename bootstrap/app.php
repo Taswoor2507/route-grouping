@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AgeCheck;
+use App\Http\Middleware\CountryCheck;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->append(AgeCheck::class);
+        // $middleware->append(AgeCheck::class);
+        // $middleware->append([CountryCheck::class , AgeCheck::class]);
+
+        // group middleware
+        $middleware->appendToGroup("CheckAuth" ,  [
+          AgeCheck::class , 
+          CountryCheck::class
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

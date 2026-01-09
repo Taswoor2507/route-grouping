@@ -1,10 +1,14 @@
 <?php
 
 use App\Http\Controllers\RouteGrouping;
+use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+Route::view("/welcome" , "welcome")->middleware("CheckAuth");
 
 // route grouping 
 // Route::prefix("/user")->group(function(){
@@ -16,15 +20,23 @@ Route::get('/', function () {
 
 //controller route grouping 
 
-Route::controller(RouteGrouping::class)->group(function(){
-    Route::get("/get-user" , 'getUser');
-});
+// Route::controller(RouteGrouping::class)->group(function(){
+//     Route::get("/get-user" , 'getUser');
+// });
 
 // Middlewares in laravel
 // types of middlewares
 // global middleware 
 // route middleware
 // group middleware
+
+
+Route::middleware("CheckAuth")->group(function(){
+Route::get("get-user" ,  [RouteGrouping::class, "getUser"]);
+});
+
+
+
 
 
 
