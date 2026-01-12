@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\RouteGrouping;
+use App\Http\Middleware\AgeCheck;
+use App\Http\Middleware\CountryCheck;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
@@ -9,7 +11,7 @@ Route::get('/', function () {
 
 
 Route::view("/welcome" , "welcome")->middleware("CheckAuth");
-
+Route::view("/home-web" , "welcome")->middleware(AgeCheck::class);
 // route grouping 
 // Route::prefix("/user")->group(function(){
 //     Route::get("/get-user" , [RouteGrouping::class , 'getUser']);
@@ -21,7 +23,7 @@ Route::view("/welcome" , "welcome")->middleware("CheckAuth");
 //controller route grouping 
 
 // Route::controller(RouteGrouping::class)->group(function(){
-//     Route::get("/get-user" , 'getUser');
+    // Route::get("/get-user" , 'getUser')->middleware(CountryCheck::class);
 // });
 
 // Middlewares in laravel
