@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\RouteGrouping;
+use App\Http\Controllers\StudentController;
 use App\Http\Middleware\AgeCheck;
 use App\Http\Middleware\CountryCheck;
 use GuzzleHttp\Middleware;
@@ -38,6 +39,8 @@ Route::get("get-user" ,  [RouteGrouping::class, "getUser"]);
 });
 
 
+
+Route::get("/students" ,  [StudentController::class , "getAll"]);
 
 
 
